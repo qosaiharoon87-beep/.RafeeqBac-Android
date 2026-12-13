@@ -1,38 +1,40 @@
 
-name: Build BA Android APK
+name: Build Rafeeq Bac APK
 
 on:
   workflow_dispatch:
+  push:
+    branches: [ "main" ]
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Java
+      - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Gradle
+      - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
-      - name: Extract project archive
+      - name: Extract project
         run: |
-          unzip -o BA_Android_v2_GitHub.zip -d app-source
-          ls -la app-source
-                    cd app-source/BA_Android_v2_GitHub
-          gradle --no-daemon assembleDebug
+          unzip -o RafeeqBac_Android_Project.zip -d project
 
+      - name: Build APK
+        working-directory: project
+        run: gradle --no-daemon assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: BA-debug-apk
-          path: app-source/BA_Android_v2_GitHub/app/build/outputs/apk/debug/app-debug.apk
+          name: RafeeqBac-debug-apk
+          path: project/app/build/outputs/apk/debug/app-debug.apk
